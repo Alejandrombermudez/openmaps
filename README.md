@@ -106,3 +106,11 @@ src/
 
 La página no se indexa en buscadores (`robots: noindex`). Es para compartir por
 enlace, no para que aparezca en Google.
+
+## La vista Contractual
+
+`/contractual` compara lo que pide el contrato con lo que ya se hizo: los doce
+entregables y lo que incluye el servicio, cada uno con su estado, lo que hay y
+lo que falta. Se edita en [`src/data/contrato.ts`](src/data/contrato.ts), al
+mismo tiempo que `progreso.ts`. No lleva honorarios, forma de pago ni cláusulas
+de terminación: la página es pública.

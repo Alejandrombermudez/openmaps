@@ -5,8 +5,10 @@
  * El despliegue en Vercel se regenera solo al hacer push.
  *
  * ESTA PÁGINA ES PÚBLICA. No incluir aquí: versiones de software del cliente,
- * direcciones IP, paneles de administración, credenciales, asuntos contractuales
- * ni nada que suene a reproche. Ver README.
+ * direcciones IP, paneles de administración, credenciales, honorarios,
+ * cláusulas de terminación ni nada que suene a reproche. Ver README.
+ * La vista /contractual (src/data/contrato.ts) compara solo los entregables y
+ * el alcance del contrato con lo hecho, sin cifras de dinero.
  *
  * Sobre el tono: frases cortas, números en vez de adjetivos, sin impersonal
  * ("se recupera", "se genera"). Si una frase tiene tres comas, va larga.
@@ -18,7 +20,7 @@ export const meta = {
   cliente: "Alianza por la Minería Responsable",
   proyecto: "Migración del ecosistema web",
   sitios: ["responsiblemines.org", "fairmined.org", "craftmines.org"],
-  actualizado: "2026-10-19",
+  actualizado: "2026-11-04",
   responsable: "Alejandro Bermúdez",
   titulo: "Desarrollo web y plataformas",
   contacto: "alejucha@gmail.com",
@@ -27,8 +29,8 @@ export const meta = {
 
 export const metricas: { valor: string; etiqueta: string; nota?: string }[] = [
   { valor: "19.228", etiqueta: "registros de contenido rescatados", nota: "de los tres sitios" },
-  { valor: "1.349", etiqueta: "fichas ya en el gestor nuevo", nota: "CRAFT y Fairmined" },
-  { valor: "2 de 3", etiqueta: "sitios navegables sobre el gestor nuevo", nota: "CRAFT y Fairmined" },
+  { valor: "3.244", etiqueta: "fichas ya en el gestor nuevo", nota: "CRAFT, Fairmined y ARM" },
+  { valor: "3 de 3", etiqueta: "sitios navegables sobre el gestor nuevo", nota: "ARM, en su primera pasada" },
   { valor: "1.599", etiqueta: "documentos a salvo", nota: "informes, estándares, publicaciones" },
 ];
 
@@ -84,9 +86,9 @@ export const fases: {
     tareas: [
       { t: "Modelo de contenido", estado: "curso", doc: "modelo-de-contenido" },
       { t: "Modelo aplicado a CRAFT", estado: "hecho", doc: "craft-organizado" },
-      { t: "Cuentas a nombre de ARM", estado: "espera" },
-      { t: "Gestor de contenidos para los tres sitios", estado: "curso" },
-      { t: "Sistema de diseño", estado: "espera" },
+      { t: "Cuentas a nombre de ARM", estado: "hecho" },
+      { t: "Gestor de contenidos para los tres sitios", estado: "hecho" },
+      { t: "Sistema de diseño", estado: "curso" },
       { t: "Prototipos de los tres sitios", estado: "curso" },
       { t: "Direcciones de archivos conservadas", estado: "curso" },
     ],
@@ -123,6 +125,7 @@ export const fases: {
     tareas: [
       { t: "Desarrollo del sitio", estado: "curso" },
       { t: "Paso del contenido", estado: "hecho" },
+      { t: "Ajustes pedidos por ARM", estado: "hecho" },
       { t: "Redirecciones", estado: "pendiente" },
       { t: "Revisión en pruebas", estado: "curso" },
       { t: "Salida a producción", estado: "pendiente" },
@@ -135,14 +138,15 @@ export const fases: {
     inicio: "2026-11-02",
     fin: "2026-11-19",
     color: "#c98a55",
-    estado: "pendiente",
+    estado: "curso",
     resumen: "El sitio institucional. Tres idiomas y los informes conservando su dirección.",
     entregable:
       "responsiblemines.org en línea, en tres idiomas",
     tareas: [
-      { t: "Desarrollo en tres idiomas", estado: "pendiente" },
-      { t: "Noticias, páginas y proyectos", estado: "pendiente" },
-      { t: "Publicaciones e informes, misma dirección", estado: "pendiente" },
+      { t: "Contenido en el gestor, 1.895 fichas", estado: "hecho" },
+      { t: "Desarrollo en tres idiomas", estado: "curso" },
+      { t: "Noticias, páginas y proyectos", estado: "curso" },
+      { t: "Publicaciones e informes, misma dirección", estado: "curso" },
       { t: "Revisión y salida", estado: "pendiente" },
     ],
   },
@@ -163,6 +167,8 @@ export const fases: {
       { t: "Desarrollo en cuatro idiomas", estado: "curso" },
       { t: "Catálogo y mapa de proveedores", estado: "hecho", doc: "fairmined" },
       { t: "Buscador por criterios", estado: "hecho" },
+      { t: "Ajustes del mapa pedidos por ARM", estado: "hecho" },
+      { t: "Estructura nueva propuesta por ARM", estado: "espera" },
       { t: "Revisión y salida", estado: "pendiente" },
     ],
   },
@@ -199,18 +205,23 @@ export const esperando: { que: string; para: string; desde: string }[] = [
   },
   {
     que: "Manual de marca",
-    para: "Diseñar los tres sitios.",
+    para: "Diseñar los sitios de Fairmined y ARM. El de CRAFT ya llegó.",
     desde: "2026-09-22",
+  },
+  {
+    que: "Base de actores de Fairmined al día",
+    para: "Cargar al mapa los miembros actuales y las nueve minas con sus fotos.",
+    desde: "2026-10-27",
+  },
+  {
+    que: "Validación de la estructura nueva de Fairmined",
+    para: "Decidir qué páginas se funden y a dónde llevan las direcciones de hoy.",
+    desde: "2026-11-03",
   },
   {
     que: "A dónde envían los formularios de Fairmined",
     para: "Conectar el contacto y el buzón de sugerencias sin crear registros de prueba en sus sistemas.",
     desde: "2026-10-19",
-  },
-  {
-    que: "Definición de los servicios mensuales",
-    para: "Abrir las cuentas a nombre de ARM.",
-    desde: "2026-09-22",
   },
 ];
 
@@ -238,7 +249,7 @@ export const hallazgos: { titulo: string; texto: string }[] = [
 ];
 
 export const proximoHito = {
-  titulo: "Decidir las agrupaciones de contenido de Fairmined",
+  titulo: "Ajustar Fairmined a la estructura nueva que propone ARM",
   detalle:
-    "Fairmined ya está montado sobre el gestor nuevo, con el mapa de actores nuevo. Con esas decisiones se diseña el sitio.",
+    "ARM propone una portada larga con seis secciones. Fairmined ya está sobre el gestor nuevo, con su mapa de actores; falta validar la estructura y decidir qué direcciones de hoy se conservan.",
 };

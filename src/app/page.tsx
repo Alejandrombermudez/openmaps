@@ -90,6 +90,7 @@ export default function Page() {
               {[
                 { href: "/sitio/propuesta", texto: "Ver el sitio de CRAFT" },
                 { href: "/fairmined", texto: "Ver Fairmined" },
+                { href: "/contractual", texto: "Contractual" },
               ].map((a) => (
                 <Link
                   key={a.href}
