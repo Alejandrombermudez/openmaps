@@ -25,6 +25,21 @@ Los cuatro estados posibles:
 El porcentaje de avance, el contador de tareas y la fase actual **se calculan
 solos** a partir de esos estados. No hay que tocarlos.
 
+### Los dos avances
+
+La portada muestra dos números, no uno:
+
+| Avance | Qué mide | Qué tareas |
+|---|---|---|
+| **Migración y desarrollo** | Lo que se construye: inventario, gestor, migración, los tres sitios | Todas, salvo las marcadas `cierre: true` |
+| **Cierre y entrega** | Lo que solo se puede hacer al final o depende de la aprobación de ARM: redirecciones, salidas a producción, manuales, taller, analítica, garantía | Las que llevan `cierre: true` en `progreso.ts` |
+
+Una tarea hecha vale 1, en curso vale 0,5, en espera y pendiente valen 0. Se
+separan para que lo que ya está construido no parezca a medias por lo que aún
+no toca. Al 4 de noviembre de 2026: 76 % y 0 % (34 y 9 tareas). El cálculo
+está en `avance()`, al final de `src/data/progreso.ts`; para pasar una tarea al
+otro grupo basta añadirle o quitarle `cierre: true`.
+
 Los días que lleva pendiente cada insumo también se calculan solos, a partir de
 la fecha `desde` de cada entrada en `esperando`. La página se regenera cada hora
 en Vercel, así que ese contador se mantiene al día sin hacer push.

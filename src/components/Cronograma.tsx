@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { fases, type Estado } from "@/data/progreso";
+import { avance, construccion, fases, type Estado } from "@/data/progreso";
 import { documentos } from "@/data/documentos";
 import Documento from "./Documento";
 
@@ -133,20 +133,11 @@ export default function Cronograma() {
 
   const avances = useMemo(
     () =>
-      fases.map((f) =>
-        f.tareas.length
-          ? f.tareas.filter((t) => t.estado === "hecho").length / f.tareas.length
-          : 0,
-      ),
+      fases.map((f) => avance(f.tareas) / 100),
     [],
   );
 
-  const total = fases.reduce((n, f) => n + f.tareas.length, 0);
-  const hechas = fases.reduce(
-    (n, f) => n + f.tareas.filter((t) => t.estado === "hecho").length,
-    0,
-  );
-  const pct = Math.round((hechas / total) * 100);
+  const pct = construccion;
   const f = fases[sel];
 
   /* ── Escala del calendario ── */
@@ -285,7 +276,7 @@ export default function Cronograma() {
             </text>
             <text x="140" y="176" textAnchor="middle" className="fill-taupe"
               style={{ fontSize: 13, fontVariantNumeric: "tabular-nums" }}>
-              {pct}% del total
+              {pct}% construido
             </text>
           </svg>
         </div>

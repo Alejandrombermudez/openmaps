@@ -49,7 +49,7 @@ export const fases: {
   estado: Estado;
   resumen: string;
   entregable: string;
-  tareas: { t: string; estado: Estado; doc?: string }[];
+  tareas: { t: string; estado: Estado; doc?: string; cierre?: true }[];
 }[] = [
   {
     n: 0,
@@ -70,7 +70,7 @@ export const fases: {
       { t: "Verificación de que no faltó nada", estado: "hecho", doc: "respaldo" },
       { t: "Copia de resguardo para ARM", estado: "hecho", doc: "entrega-respaldo" },
       { t: "Cruce con los datos de Google", estado: "espera" },
-      { t: "Qué se conserva y qué no, para aprobación", estado: "pendiente" },
+      { t: "Qué se conserva y qué no, para aprobación", estado: "pendiente", cierre: true },
     ],
   },
   {
@@ -126,9 +126,9 @@ export const fases: {
       { t: "Desarrollo del sitio", estado: "curso" },
       { t: "Paso del contenido", estado: "hecho" },
       { t: "Ajustes pedidos por ARM", estado: "hecho" },
-      { t: "Redirecciones", estado: "pendiente" },
+      { t: "Redirecciones", estado: "pendiente", cierre: true },
       { t: "Revisión en pruebas", estado: "curso" },
-      { t: "Salida a producción", estado: "pendiente" },
+      { t: "Salida a producción", estado: "pendiente", cierre: true },
     ],
   },
   {
@@ -147,7 +147,7 @@ export const fases: {
       { t: "Desarrollo en tres idiomas", estado: "curso" },
       { t: "Noticias, páginas y proyectos", estado: "curso" },
       { t: "Publicaciones e informes, misma dirección", estado: "curso" },
-      { t: "Revisión y salida", estado: "pendiente" },
+      { t: "Revisión y salida", estado: "pendiente", cierre: true },
     ],
   },
   {
@@ -169,7 +169,7 @@ export const fases: {
       { t: "Buscador por criterios", estado: "hecho" },
       { t: "Ajustes del mapa pedidos por ARM", estado: "hecho" },
       { t: "Estructura nueva propuesta por ARM", estado: "espera" },
-      { t: "Revisión y salida", estado: "pendiente" },
+      { t: "Revisión y salida", estado: "pendiente", cierre: true },
     ],
   },
   {
@@ -184,10 +184,10 @@ export const fases: {
     entregable:
       "Manuales, taller con el equipo y 90 días de acompañamiento",
     tareas: [
-      { t: "Manuales", estado: "pendiente" },
-      { t: "Taller con el equipo", estado: "pendiente" },
-      { t: "Analítica", estado: "pendiente" },
-      { t: "Vigilancia de enlaces, 90 días", estado: "pendiente" },
+      { t: "Manuales", estado: "pendiente", cierre: true },
+      { t: "Taller con el equipo", estado: "pendiente", cierre: true },
+      { t: "Analítica", estado: "pendiente", cierre: true },
+      { t: "Vigilancia de enlaces, 90 días", estado: "pendiente", cierre: true },
     ],
   },
 ];
@@ -253,3 +253,26 @@ export const proximoHito = {
   detalle:
     "ARM propone una portada larga con seis secciones. Fairmined ya está sobre el gestor nuevo, con su mapa de actores; falta validar la estructura y decidir qué direcciones de hoy se conservan.",
 };
+
+/**
+ * Los dos avances de la portada.
+ *
+ * «Migración y desarrollo» mide lo que se construye; «Cierre y entrega», lo que
+ * solo se puede hacer al final o que depende de la aprobación de ARM: salidas a
+ * producción, redirecciones, manuales, taller y garantía. Se separan para que
+ * el trabajo que ya está hecho no parezca a medias por lo que aún no toca.
+ *
+ * Una tarea hecha vale uno; en curso, medio; en espera o pendiente, cero.
+ */
+const PESO: Record<Estado, number> = { hecho: 1, curso: 0.5, espera: 0, pendiente: 0 };
+
+export function avance(tareas: { estado: Estado }[]) {
+  if (!tareas.length) return 0;
+  return Math.round((tareas.reduce((n, t) => n + PESO[t.estado], 0) / tareas.length) * 100);
+}
+
+const todas = fases.flatMap((f) => f.tareas);
+export const construccion = avance(todas.filter((t) => !t.cierre));
+export const cierre = avance(todas.filter((t) => t.cierre));
+export const cuentaConstruccion = todas.filter((t) => !t.cierre).length;
+export const cuentaCierre = todas.filter((t) => t.cierre).length;

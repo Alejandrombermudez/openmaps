@@ -10,6 +10,10 @@ import {
   esperando,
   hallazgos,
   proximoHito,
+  construccion,
+  cierre,
+  cuentaConstruccion,
+  cuentaCierre,
   type Estado,
 } from "@/data/progreso";
 
@@ -71,7 +75,7 @@ export default function Page() {
     (n, f) => n + f.tareas.filter((t) => t.estado === "hecho").length,
     0,
   );
-  const pct = Math.round((hechas / total) * 100);
+  const pct = construccion;
   const faseActual = fases.find((f) => f.estado === "curso") ?? fases[0];
 
   return (
@@ -148,7 +152,7 @@ export default function Page() {
 
             {/* Avance */}
             <div className="border-t border-arena/15 pt-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-              <Rotulo tono="arena">Avance general</Rotulo>
+              <Rotulo tono="arena">Migración y desarrollo</Rotulo>
               <p className="mt-3 font-display text-6xl leading-none font-light tabular-nums text-hueso">
                 {pct}
                 <span className="text-3xl text-arena/45">%</span>
@@ -156,11 +160,15 @@ export default function Page() {
               <div
                 className="mt-6 h-px w-full bg-arena/15"
                 role="img"
-                aria-label={`${pct} por ciento completado: ${hechas} de ${total} tareas`}
+                aria-label={`${pct} por ciento de migración y desarrollo`}
               >
                 <div className="h-px bg-ambar" style={{ width: `${pct}%` }} />
               </div>
               <dl className="mt-6 space-y-2.5">
+                <div className="flex justify-between gap-4 text-[13px] font-light">
+                  <dt className="text-arena/50">Cierre y entrega</dt>
+                  <dd className="tabular-nums text-arena">{cierre} %</dd>
+                </div>
                 <div className="flex justify-between gap-4 text-[13px] font-light">
                   <dt className="text-arena/50">Tareas completadas</dt>
                   <dd className="tabular-nums text-arena">
